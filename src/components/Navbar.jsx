@@ -1,17 +1,20 @@
 import React, { useState } from 'react'
 import { ToggleModeBtn } from './ToggleModeBtn'
+import { Link } from 'react-router';
+import { HashLink } from 'react-router-hash-link';
 
 export const Navbar = () => {
     const [showMenu, setShowMenu] = useState(false);
-    console.log(showMenu)
+    // console.log(showMenu)
 
   return (
     <>
       <div className=' relative flex justify-between items-center py-3 border-b border-white/20 '>
-        <a href='#' className='font-bold text-3xl'>3asem</a>
+        <Link to='/' className='font-bold text-3xl'>3asem</Link>
         <div className='hidden sm:flex md:space-x-5'>
-          <a className='hover:bg-white/10 p-2 rounded' href='#'>Projects</a>
-          <a className='hover:bg-white/10 p-2 rounded' href='#'>Contact me</a>
+          {/* "HashLink" is a specific tag in react-router-dom for this specific use case : scroll to a section,even if you are on another route" */}
+          <HashLink smooth to="/#projects"  className='hover:bg-white/10 p-2 rounded'>Projects</HashLink>
+          <Link to='/contact' className='hover:bg-white/10 p-2 rounded' href='#'>Contact me</Link>
         </div>
 
           {/* drop down icon */}
