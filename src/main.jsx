@@ -7,10 +7,8 @@ import { BrowserRouter } from 'react-router'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-          <BrowserRouter>
-
-    <App />
-      </BrowserRouter>
-
+    <HashRouter> {/* instead of BrowserRouter cuz we are using github pages */}
+      <App />
+    </HashRouter>
   </StrictMode>,
 )
