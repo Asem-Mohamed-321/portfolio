@@ -1,10 +1,12 @@
 import React from "react";
-import linkedin from "../assets/linkedin2.svg";
-import github from "../assets/github-dark.svg";
-import google from "../assets/gmail2.svg";
-import me from "../assets/me.jpg";
 
-export const IntroSection = () => {
+import me from "../assets/me.jpg";
+import { useNavigate } from "react-router";
+import { SmallIcon } from "./smallIcon";
+
+export const IntroSection = ({icons}) => {
+
+  
   return (
     <>
       <div className="flex flex-col space-y-6 lg:px-20 py-10">
@@ -25,11 +27,14 @@ export const IntroSection = () => {
             </div>
           </div>
         </div>
+        {/* social media icons below the photo */}
         <div className="ml-10 flex space-x-2">
-          <img src={linkedin} className="w-6 hover:w-7 cursor-pointer hover:rotate-10 transition-all"></img>
-          <img src={github} className="w-6 hover:w-7 cursor-pointer hover:rotate-10 transition-all"></img>
-          <img src={google} className=" rounded-md w-6 hover:w-7 cursor-pointer hover:rotate-10 transition-all"></img>
-        </div>
+          {
+            icons.map(icon =>(
+              <SmallIcon icon={icon.icon} iconLink={icon.iconLink} rounded={icon.explicitRounded} key={icon.icon}/>
+            ))
+          }
+          </div>
       </div>
     </>
   );

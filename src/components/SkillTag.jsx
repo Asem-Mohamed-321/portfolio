@@ -1,11 +1,8 @@
 import React from 'react'
-const skills = [
-  "HTML", "CSS", "JavaScript", "React", "Node.js", "Tailwind",
-  "Express", "MongoDB", "Git", "GitHub", "Laravel"
-];
 
 
-export const SkillTag = () => {
+
+export const SkillTag = ({skills}) => {
   const chunks = chunkArray(skills, 6);
 
   return (

@@ -3,9 +3,8 @@ import { ToggleModeBtn } from './ToggleModeBtn'
 import { Link } from 'react-router';
 import { HashLink } from 'react-router-hash-link';
 
-export const Navbar = () => {
+export const Navbar = ({site,links}) => {
     const [showMenu, setShowMenu] = useState(false);
-    // console.log(showMenu)
 
   return (
     <>
@@ -21,7 +20,7 @@ export const Navbar = () => {
         <div className='sm:hidden block cursor-pointer'>
           <svg
           onClick={() => setShowMenu(!showMenu)}
-           xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"   className={`size-6 transition-transform duration-300 ${showMenu ? 'rotate-180' : ''}`}
+          xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor"   className={`size-6 transition-transform duration-300 ${showMenu ? 'rotate-180' : ''}`}
 >
             <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
           </svg>
@@ -33,16 +32,12 @@ export const Navbar = () => {
               ${showMenu ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}
             `}
           >
-            <a href="#" className="block px-4 py-2 hover:bg-slate-500">Projects</a>
-            <a href="#" className="block px-4 py-2 hover:bg-slate-500">Contact me</a>
+            <HashLink smooth to="/#projects"  className="block px-4 py-2 hover:bg-slate-500">Projects</HashLink>
+            <Link to='/contact' className="block px-4 py-2 hover:bg-slate-500">Contact me</Link>
           </div>
-        
-        
         </div>
-        
-        
-          {/* <button className='bg-blue-400 rounded py-1 px-2 text-blue-100 hover:bg-blue-600 hover:text-white cursor-pointer '>change mode</button> */}
-          <ToggleModeBtn/>
+        {/* <button className='bg-blue-400 rounded py-1 px-2 text-blue-100 hover:bg-blue-600 hover:text-white cursor-pointer '>change mode</button> */}
+        <ToggleModeBtn/>
         
       </div>
     </>
