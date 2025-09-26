@@ -6,24 +6,30 @@ import { Title } from '../components/Title'
 import { SkillTag } from '../components/SkillTag'
 
 import { projects } from '../data/projects'
+import {icons} from '../data/socialIcons'
+import {skills} from '../data/skills'
 
-
+const skillsArray = skills;
 
 export const Home = () => {
-      const projectsArray = projects
+  const projectsArray = projects;
+  const iconsArray = icons;
 
   return (
     <>
-    <IntroSection />
+    <IntroSection icons={iconsArray}/>
     <div id="projects">
         <HorizontalLine/>
     </div>
     <Title title='projects :'/>
-    <ProjectCard projects={projectsArray} />
-    
+    {
+      projects.map((project)=>(
+        <ProjectCard project={project} key={project.projectName}/>
+      ))
+    }
     <HorizontalLine/>
     <Title title='Skills :' />
-    <SkillTag/>
+    <SkillTag skills={skillsArray}/>
     </>
   )
 }
