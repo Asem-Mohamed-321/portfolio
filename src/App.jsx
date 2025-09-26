@@ -42,7 +42,7 @@ function App() {
         
       
     
-      <Footer/>
+      <Footer statment="© 2025 Asem Mohamed. All rights reserved." links={siteLinks}/>
     </>
   )
 }
