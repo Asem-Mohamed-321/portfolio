@@ -17,6 +17,7 @@ function App() {
     <>
       <Navbar />
 
+      <main className='flex-grow'>
         <Routes>
           <Route path='/' element={<Home/>}/>
           <Route path='/projects/:project' element={<Projects/>}/>
@@ -25,6 +26,8 @@ function App() {
           <Route path='*' element={<NotFound/>}/>
 
         </Routes>
+      </main>
+        
       
     
       <Footer/>
