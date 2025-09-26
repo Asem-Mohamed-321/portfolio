@@ -9,11 +9,19 @@ export const Navbar = ({site,links}) => {
   return (
     <>
       <div className=' relative flex justify-between items-center py-3 border-b border-white/20 '>
-        <Link to='/' className='font-bold text-3xl'>3asem</Link>
+        <Link to='/' className='font-bold text-3xl'>{site}</Link>
         <div className='hidden sm:flex md:space-x-5'>
-          {/* "HashLink" is a specific tag in react-router-dom for this specific use case : scroll to a section,even if you are on another route" */}
-          <HashLink smooth to="/#projects"  className='hover:bg-white/10 p-2 rounded'>Projects</HashLink>
-          <Link to='/contact' className='hover:bg-white/10 p-2 rounded' href='#'>Contact me</Link>
+          {
+            links.map((link,index)=>{
+              {/* "HashLink" is a specific tag in react-router-dom for this specific use case : scroll to a section,even if you are on another route" */}
+              if(link.hashlink){
+                return <HashLink smooth to={link.to} key={index} className='hover:bg-white/10 p-2 rounded'>{link.display}</HashLink>
+              }
+              else{
+                return <Link to={link.to} key={index} className='hover:bg-white/10 p-2 rounded'>{link.display}</Link>
+              }
+            })
+          }
         </div>
 
           {/* drop down icon */}
@@ -32,8 +40,17 @@ export const Navbar = ({site,links}) => {
               ${showMenu ? 'max-h-40 opacity-100' : 'max-h-0 opacity-0'}
             `}
           >
-            <HashLink smooth to="/#projects"  className="block px-4 py-2 hover:bg-slate-500">Projects</HashLink>
-            <Link to='/contact' className="block px-4 py-2 hover:bg-slate-500">Contact me</Link>
+            {
+              links.map((link,index)=>{
+                {/* "HashLink" is a specific tag in react-router-dom for this specific use case : scroll to a section,even if you are on another route" */}
+                if(link.hashlink){
+                  return <HashLink smooth to={link.to} key={index} className="block px-4 py-2 hover:bg-slate-500">{link.display}</HashLink>
+                }
+                else{
+                  return <Link to={link.to} key={index} className="block px-4 py-2 hover:bg-slate-500">{link.display}</Link>
+                }
+              })
+            }
           </div>
         </div>
         {/* <button className='bg-blue-400 rounded py-1 px-2 text-blue-100 hover:bg-blue-600 hover:text-white cursor-pointer '>change mode</button> */}
