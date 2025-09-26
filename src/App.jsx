@@ -9,21 +9,11 @@ import {  Route, Routes } from "react-router";
 import { Contact } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
 
+import { links } from './data/siteLinks';
 
 function App() {
   const [count, setCount] = useState(0)
-  const siteLinks = [
-    {
-      display : 'Projects',
-      to : '/#projects',
-      hashlink : true, // if the link is going for a section in a page using the hashlink tag
-    },
-    {
-      display : 'Contact me',
-      to : '/contact',
-      hashlink : false
-    }
-  ]
+  const siteLinks = links
 
   return (
     <>
