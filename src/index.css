@@ -1,12 +1,18 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
 
 body{
-    background-color: rgb(32, 32, 32);
-    color: white;
+    background-color: rgb(233, 233, 233);
+    color: black;
     padding: 0px 50px;
     min-height: 100vh;
     display: flex;
   flex-direction: column;
+}
+body.dark{
+      background-color: rgb(32, 32, 32);
+      color: white;
 }
 #root {
   display: flex;

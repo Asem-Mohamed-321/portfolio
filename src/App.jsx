@@ -4,7 +4,7 @@ import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
 import { Projects } from './pages/Projects';
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {  Route, Routes } from "react-router";
 import { Contact } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
@@ -14,10 +14,16 @@ import { links } from './data/siteLinks';
 function App() {
   const [count, setCount] = useState(0)
   const siteLinks = links
+  const [theme,setTheme] = useState("dark");
+
+  useEffect(() => {
+    document.body.classList.toggle("dark", theme === "dark");
+  }, [theme]);
+
 
   return (
-    <>
-      <Navbar site='3asem' links={siteLinks}/>
+    <div className={theme}>
+      <Navbar site='3asem' links={siteLinks} setTheme={setTheme} theme={theme}/>
 
       <main className='flex-grow'>
         <Routes>
@@ -33,7 +39,7 @@ function App() {
       
     
       <Footer statment="© 2025 Asem Mohamed. All rights reserved." links={siteLinks}/>
-    </>
+    </div>
   )
 }
 
