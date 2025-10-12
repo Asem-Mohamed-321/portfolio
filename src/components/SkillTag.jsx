@@ -10,7 +10,7 @@ export const SkillTag = ({skills}) => {
       {chunks.map((group, index) => (
         <div key={index} className="flex justify-center flex-wrap gap-2">
           {group.map((skill, i) => (
-            <div key={i} className="bg-gray-200 rounded-2xl px-3 py-1 text-black text-sm font-semibold">
+            <div key={i} className="dark:bg-gray-200 bg-gray-700 rounded-2xl px-3 py-1 dark:text-black text-white text-sm font-semibold">
               {skill}
             </div>
           ))}

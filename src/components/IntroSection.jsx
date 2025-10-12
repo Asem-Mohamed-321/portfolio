@@ -4,7 +4,7 @@ import me from "../assets/me.jpg";
 import { useNavigate } from "react-router";
 import { SmallIcon } from "./smallIcon";
 
-export const IntroSection = ({icons}) => {
+export const IntroSection = ({icons,theme}) => {
 
   
   return (
@@ -31,7 +31,7 @@ export const IntroSection = ({icons}) => {
         <div className="ml-10 flex space-x-2">
           {
             icons.map(icon =>(
-              <SmallIcon icon={icon.icon} iconLink={icon.iconLink} rounded={icon.explicitRounded} key={icon.icon}/>
+              <SmallIcon icon={theme === "dark" ? icon.icon_dark : icon.icon_light} iconLink={icon.iconLink} rounded={icon.explicitRounded} key={icon.icon_dark}/>
             ))
           }
           </div>

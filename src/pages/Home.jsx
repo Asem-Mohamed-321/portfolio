@@ -11,13 +11,13 @@ import {skills} from '../data/skills'
 
 const skillsArray = skills;
 
-export const Home = () => {
+export const Home = ({theme}) => {
   const projectsArray = projects;
   const iconsArray = icons;
 
   return (
     <>
-    <IntroSection icons={iconsArray}/>
+    <IntroSection icons={iconsArray} theme={theme}/>
     <div id="projects">
         <HorizontalLine/>
     </div>

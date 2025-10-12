@@ -10,7 +10,7 @@ export const ContactForm = () => {
 
   return (
     <div className=" flex items-start justify-center pt-10">
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full max-w-3xl py-6 sm:p-6  shadow rounded">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4 w-full max-w-3xl py-6 sm:p-6 rounded">
         
         {/* Email Field */}
         <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -22,7 +22,7 @@ export const ContactForm = () => {
               id="email"
               type="email"
               name="email"
-              className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full dark:border dark:border-gray-300 border-gray-500 border-2 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <ValidationError prefix="Email" field="email" errors={state.errors} />
           </div>
@@ -38,7 +38,7 @@ export const ContactForm = () => {
               id="message"
               name="message"
               rows={4}
-              className="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full dark:border dark:border-gray-300 border-gray-500 border-2 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
             <ValidationError prefix="Message" field="message" errors={state.errors} />
           </div>

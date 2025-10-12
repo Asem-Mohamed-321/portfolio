@@ -31,9 +31,9 @@ export const Projects = () => {
         }))} />
         </div>
         
-        <p className='lg:ml-20 xl:mx-50 mt-5 text-sm sm:text-base whitespace-pre-line text-white/70'><span className='font-bold text-white'>description :  </span> {project.desc}</p>
+        <p className='lg:ml-20 xl:mx-50 mt-5 text-sm sm:text-base whitespace-pre-line dark:text-white/70 text-black/70'><span className='font-bold dark:text-white text-black'>description :  </span> {project.desc}</p>
 
-        <p className='lg:ml-20 xl:mx-50 mt-5 text-sm sm:text-base whitespace-pre-line text-white/70 hover:text-white/90'><span className='font-semibold text-white'>Github repo : </span> <a className='underline' href={project.link} target='_blank'>{project.link}</a></p>
+        <p className='lg:ml-20 xl:mx-50 mt-5 text-sm sm:text-base whitespace-pre-line dark:text-white/70 text-black/70 dark:hover:text-white/90 hover:text-black'><span className='font-semibold dark:text-white text-black'>Github repo : </span> <a className='underline' href={project.link} target='_blank'>{project.link}</a></p>
 
 
     </>
