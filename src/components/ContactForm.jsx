@@ -14,7 +14,7 @@ export const ContactForm = () => {
         
         {/* Email Field */}
         <div className="flex flex-col sm:flex-row items-center gap-4">
-          <label htmlFor="email" className="w-36 text-center sm:text-right font-medium">
+          <label htmlFor="email" className="w-36 text-nowrap text-center sm:text-right font-medium">
             Your Email Address:
           </label>
           <div className="flex-1">
